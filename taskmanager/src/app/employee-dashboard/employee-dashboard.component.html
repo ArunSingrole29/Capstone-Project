@@ -1,0 +1,33 @@
+<div class="dashboard-container">
+    <h2>Employee Dashboard</h2>
+
+    <p><strong>ID:</strong> {{ employeeId }}</p>
+    <p><strong>Name:</strong> {{ employeeName }}</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Deadline</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let task of tasks">
+                <td>{{ task.title }}</td>
+                <td>{{ task.description }}</td>
+                <td>{{ task.deadline }}</td>
+                <td>{{ task.status }}</td>
+                <td>
+                    <select [(ngModel)]="task.status" [ngModelOptions]="{standalone: true}">
+           
+            <option value="COMPLETE">Complete</option>
+          </select>
+                    <button (click)="updateStatus(task.id!, task.status)">Update</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>

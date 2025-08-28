@@ -1,0 +1,9 @@
+<div class="register-container">
+    <h2>Employee Register</h2>
+    <form (ngSubmit)="register()">
+        <input type="text" placeholder="Name" [(ngModel)]="name" name="name" required />
+        <input type="text" placeholder="Username" [(ngModel)]="username" name="username" required />
+        <input type="password" placeholder="Password" [(ngModel)]="password" name="password" required />
+        <button type="submit">Register</button>
+    </form>
+</div>

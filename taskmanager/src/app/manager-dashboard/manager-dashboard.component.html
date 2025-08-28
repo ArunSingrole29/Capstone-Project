@@ -1,0 +1,82 @@
+<div class="create-task">
+    <h3>Create Task</h3>
+    <input type="text" placeholder="Title" [(ngModel)]="newTask.title" />
+    <input type="text" placeholder="Description" [(ngModel)]="newTask.description" />
+    <input type="date" placeholder="Deadline" [(ngModel)]="newTask.deadline" />
+
+    <select [(ngModel)]="newTask.employeeId">
+  <option [ngValue]="undefined">Assign to Employee</option>
+  <option *ngFor="let emp of employees" [ngValue]="emp.id">{{ emp.name }}</option>
+<div>
+  <h4>Debug Employees</h4>
+  <pre>{{ employees | json }}</pre>
+</div>
+</select>
+
+
+    <button (click)="createTask()">Create Task</button>
+</div>
+
+<h3>All Tasks</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Deadline</th>
+            <th>Status</th>
+            <th>Assigned Employee</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let task of tasks">
+            <td>{{ task.title }}</td>
+            <td>{{ task.description }}</td>
+
+            <!-- Deadline -->
+            <td *ngIf="editTaskId !== task.id">{{ task.deadline }}</td>
+            <td *ngIf="editTaskId === task.id">
+                <input type="date" [(ngModel)]="editTask.deadline" />
+            </td>
+
+            <td>{{ task.status || 'Pending' }}</td>
+
+            <!-- Employee -->
+            <td *ngIf="editTaskId !== task.id">{{ task.employee?.name || 'Unassigned' }}</td>
+            <td *ngIf="editTaskId === task.id">
+                <select [(ngModel)]="editTask.employeeId">
+          <option *ngFor="let emp of employees" [value]="emp.id">{{ emp.name }}</option>
+        </select>
+            </td>
+
+            <!-- Action -->
+            <td>
+                <button *ngIf="editTaskId !== task.id" (click)="startEdit(task)">Edit</button>
+                <button *ngIf="editTaskId === task.id" (click)="saveTask(task.id)">Save</button>
+                <button (click)="deleteTask(task.id)">Delete</button>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+
+<h3>All Employees</h3>
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Task Count</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let emp of employees">
+            <td>{{ emp.id }}</td>
+            <td>{{ emp.name }}</td>
+            <td>{{ emp.taskCount }}</td>
+        </tr>
+    </tbody>
+</table>
+
+<body style="background-color: lightblue;">
